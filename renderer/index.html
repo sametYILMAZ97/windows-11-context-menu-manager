@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 11 Context Menu Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Registry-safe</p>
+        <h1>Context Menu Manager</h1>
+        <p class="subtitle">Browse, disable, and back up Windows 11 context menu entries without touching regedit.</p>
+        <div class="status-line">
+          <span id="admin-status" class="status-badge muted">Loading permission...</span>
+          <span id="last-refreshed" class="status-badge">Not loaded</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button id="refresh-btn" class="pill ghost">Refresh</button>
+        <button id="backup-btn" class="pill">Backup</button>
+        <button id="restore-btn" class="pill outline">Restore</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="control">
+        <label for="search">Filter</label>
+        <input id="search" type="text" placeholder="Name or display text">
+      </div>
+      <div class="control">
+        <label>Targets</label>
+        <div class="chip-row" id="targets">
+          <label class="chip"><input type="checkbox" value="All" checked> All</label>
+          <label class="chip"><input type="checkbox" value="Files" checked> Files</label>
+          <label class="chip"><input type="checkbox" value="Folders" checked> Folders</label>
+          <label class="chip"><input type="checkbox" value="Background" checked> Background</label>
+          <label class="chip"><input type="checkbox" value="Drive" checked> Drive</label>
+        </div>
+      </div>
+      <div class="control small">
+        <label for="scope">Scope</label>
+        <select id="scope">
+          <option value="Both">Both</option>
+          <option value="CurrentUser">Current user</option>
+          <option value="Machine">Machine (admin)</option>
+        </select>
+      </div>
+      <div class="control small checkbox">
+        <label class="toggle">
+          <input id="include-system" type="checkbox">
+          <span>Include system items</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="actions">
+      <div class="selection">
+        <span id="selection-count">0 selected</span>
+        <span id="count-summary" class="muted">–</span>
+      </div>
+      <div class="action-buttons">
+        <button id="enable-btn" class="pill outline">Enable</button>
+        <button id="disable-btn" class="pill danger">Disable</button>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <div class="table-head">
+        <div class="table-title">
+          <div class="dot"></div>
+          <div>
+            <p class="muted micro">Entries</p>
+            <p class="table-sub" id="table-caption">Loading...</p>
+          </div>
+        </div>
+        <div class="table-actions">
+          <label class="chip"><input type="checkbox" id="select-all"> Select all</label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Target</th>
+              <th>Scope</th>
+              <th>Status</th>
+              <th>Registry path</th>
+            </tr>
+          </thead>
+          <tbody id="entries-body">
+            <tr><td colspan="7" class="muted">No data yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p>Working with the registry...</p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

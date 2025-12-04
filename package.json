@@ -1,0 +1,25 @@
+{
+  "name": "windows-11-context-menu-manager",
+  "version": "1.0.0",
+  "description": "Desktop application for managing Windows 11 context menu entries",
+  "main": "main.js",
+  "author": "samet",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/samet/windows-11-context-menu-manager.git"
+  },
+  "keywords": [
+    "windows",
+    "context-menu",
+    "registry",
+    "electron",
+    "windows-11"
+  ],
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.3.0"
+  }
+}
